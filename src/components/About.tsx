@@ -44,23 +44,23 @@ export default function About({ onOpenQuoteModal }: AboutProps) {
                   <h3 className="text-lg font-bold text-primary">
                     {SITE_CONFIG.name}
                   </h3>
-                 
+                  
                 </div>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  Bulk stockist and distributor of pure Chapter 28 (Inorganic) and Chapter 29 (Organic) industrial chemicals from our Bagmari &amp; Maniktala warehouses, supplied with genuine COA, MSDS, and 18% GST invoices.
+                  Managed by {SITE_CONFIG.proprietors.join(" & ")} at {SITE_CONFIG.address.street}, Kolkata - {SITE_CONFIG.address.postalCode}. Bulk stockist &amp; distributor of pure Chapter 28 &amp; 29 industrial acids and chemicals with genuine COA, MSDS, and 18% GST invoices.
                 </p>
               </div>
 
-              {/* Business 2: Akash Road Carrier */}
+              {/* Business 2: Akash Road Carriers */}
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-slate-300 transition-colors">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-primary">
                     {TRANSPORT_CONFIG.name}
                   </h3>
-                  
+                 
                 </div>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  Our private transportation arm operating specialized stainless steel acid tankers, rubber-lined carriers, and heavy multi-axle trucks for safe, 24/7 GPS-tracked bulk deliveries across Eastern India and nationwide.
+                  Based at {TRANSPORT_CONFIG.address}, operating specialized stainless steel acid tankers, rubber-lined carriers, and heavy multi-axle trucks for safe bulk deliveries across Eastern India and nationwide.
                 </p>
               </div>
             </div>
@@ -86,8 +86,8 @@ export default function About({ onOpenQuoteModal }: AboutProps) {
           <ScrollReveal direction="right" delay={380} distance={50} className="w-full lg:w-1/2 flex items-center justify-center">
             <div className="relative w-full max-w-xl lg:max-w-none h-[340px] sm:h-[420px] lg:h-[480px] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-xl flex items-center justify-center">
               <Image
-                src="/images/tanker-truck.jpg"
-                alt="Akash Road Carrier specialized industrial chemical tanker truck for liquid and bulk road transport"
+                src="/tanker-truck.jpg"
+                alt="Akash Road Carriers specialized industrial chemical tanker truck for liquid and bulk road transport"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"

@@ -411,7 +411,7 @@ Sent from Maa Durga Chemicals Website (${SITE_CONFIG.url})`;
                   autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 98300 XXXXX"
+                  placeholder="+91 94330 XXXXX"
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-tint focus:ring-2 focus:ring-tint/20"
                 />
               </div>

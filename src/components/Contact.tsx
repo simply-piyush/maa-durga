@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { SITE_CONFIG, TRANSPORT_CONFIG } from "@/lib/constants";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { Phone, Mail, MapPin, User } from "lucide-react";
 
 interface ContactCardProps {
   title: string;
@@ -35,7 +36,7 @@ function ContactCard({
         <span className="block text-xs uppercase font-bold tracking-wider text-slate-500">
           {title}
         </span>
-        <span className="block text-base sm:text-lg font-bold transition-colors truncate mt-0.5 text-primary group-hover:text-tint">
+        <span className="block text-sm sm:text-base font-bold transition-colors break-words mt-0.5 text-primary group-hover:text-tint">
           {details}
         </span>
         {subtitle && (
@@ -51,6 +52,8 @@ function ContactCard({
     return (
       <a
         href={href}
+        target={href.startsWith("http") ? "_blank" : undefined}
+        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
         className={`group flex items-start gap-3.5 p-4 rounded-2xl transition-all focus-visible:outline-2 focus-visible:outline-offset-2 text-primary ${className}`}
       >
         {content}
@@ -63,6 +66,74 @@ function ContactCard({
       className={`group flex items-start gap-3.5 p-4 rounded-2xl transition-all text-primary ${className}`}
     >
       {content}
+    </div>
+  );
+}
+
+interface PhoneNumbersCardProps {
+  title: string;
+  landline?: string;
+  mobileNumbers: readonly string[];
+}
+
+function PhoneNumbersCard({
+  title,
+  landline,
+  mobileNumbers,
+}: PhoneNumbersCardProps) {
+  const formatDisplay = (num: string) => num.replace(/^\+91\s*/, "");
+
+  return (
+    <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+      <div
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white"
+        aria-hidden="true"
+      >
+        <Phone className="h-5 w-5" />
+      </div>
+
+      <div className="flex-1 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span className="block text-xs uppercase font-bold tracking-wider text-slate-500">
+            {title}
+          </span>
+          {landline && (
+            <a
+              href={`tel:+91${landline.replace(/\D/g, "").replace(/^0/, "")}`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-xs font-bold text-primary hover:border-tint hover:text-tint hover:bg-tint/5 transition-all"
+              title={`Call landline ${landline}`}
+            >
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Office:
+              </span>
+              <span className="font-mono tabular-nums whitespace-nowrap">{landline}</span>
+            </a>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {mobileNumbers.map((num, idx) => (
+            <a
+              key={num}
+              href={`tel:${num.replace(/\s+/g, "")}`}
+              className="group/phone flex items-center justify-between gap-2 rounded-xl bg-white border border-slate-200/80 px-3 py-2 text-xs sm:text-sm font-bold text-primary hover:border-tint hover:text-tint hover:bg-tint/5 transition-all shadow-2xs"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <span className="text-[10px] font-mono font-semibold text-slate-400 group-hover/phone:text-tint">
+                  0{idx + 1}
+                </span>
+                <span className="font-mono tabular-nums whitespace-nowrap">
+                  {formatDisplay(num)}
+                </span>
+              </span>
+              <Phone
+                className="h-3 w-3 text-slate-300 group-hover/phone:text-tint shrink-0 transition-colors"
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -100,28 +171,31 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
             {/* ======================================================== */}
             <div className="order-1 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white border-b md:border-b md:border-r border-slate-200">
               <div>
-                
-                {/* Title & Description */}
-                <h3 className="mt-4 text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
+               
+                {/* Title */}
+                <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
                   {SITE_CONFIG.name}
                 </h3>
-                <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Direct wholesale stockist &amp; supplier with standard GST invoicing and COA/MSDS documentation.
-                </p>
+
+                {/* Proprietors / Contacts */}
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 text-primary">
+                    <User className="h-3.5 w-3.5 text-tint" aria-hidden="true" />
+                    {SITE_CONFIG.proprietors[0]}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 text-primary">
+                    <User className="h-3.5 w-3.5 text-tint" aria-hidden="true" />
+                    {SITE_CONFIG.proprietors[1]}
+                  </span>
+                </div>
 
                 {/* Contact Items */}
-                <div className="mt-6 sm:mt-8 space-y-3.5 text-sm">
-                  {/* Phone */}
-                  <ContactCard
-                    href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                    title="Phone Number"
-                    details={SITE_CONFIG.phone}
-                    className="bg-slate-50/80 hover:bg-slate-100/90 border border-slate-100 transition-colors"
-                    icon={
-                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z" />
-                      </svg>
-                    }
+                <div className="mt-6 space-y-3.5 text-sm">
+                  {/* Office Landline & All 5 Mobile Numbers (in card order) */}
+                  <PhoneNumbersCard
+                    title="Phone & Mobile"
+                    landline={SITE_CONFIG.landline}
+                    mobileNumbers={SITE_CONFIG.mobileNumbers}
                   />
 
                   {/* Email */}
@@ -130,25 +204,16 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
                     title="Email Address"
                     details={SITE_CONFIG.email}
                     className="bg-slate-50/80 hover:bg-slate-100/90 border border-slate-100 transition-colors"
-                    icon={
-                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                      </svg>
-                    }
+                    icon={<Mail className="h-5 w-5" />}
                   />
 
                   {/* Address */}
                   <ContactCard
                     href={SITE_CONFIG.mapsUrl}
-                    title="Office &amp; Warehouse Address"
-                    details={`${SITE_CONFIG.address.street}, ${SITE_CONFIG.address.city}, ${SITE_CONFIG.address.state} - ${SITE_CONFIG.address.postalCode}`}
+                    title="Office & Warehouse Address"
+                    details={`${SITE_CONFIG.address.street}, ${SITE_CONFIG.address.city} - ${SITE_CONFIG.address.postalCode}`}
                     className="bg-slate-50/80 hover:bg-slate-100/90 border border-slate-100 transition-colors"
-                    icon={
-                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                      </svg>
-                    }
+                    icon={<MapPin className="h-5 w-5" />}
                   />
                 </div>
               </div>
@@ -169,7 +234,7 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
             </div>
 
             {/* ======================================================== */}
-            {/* QUADRANT 2: SHAKING HANDS IMAGE (Top-Right)              */}
+            {/* QUADRANT 2: CONTACT FACILITY IMAGE (Top-Right)           */}
             {/* Mobile: 2nd | Desktop: Row 1 Col 2                       */}
             {/* ======================================================== */}
             <div className="order-2 relative w-full h-full min-h-[300px] sm:min-h-[360px] md:min-h-[460px] overflow-hidden bg-slate-100 border-b border-slate-200 group">
@@ -191,7 +256,7 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
             <div className="order-4 md:order-3 relative w-full h-full min-h-[300px] sm:min-h-[360px] md:min-h-[460px] overflow-hidden bg-slate-100 md:border-r border-slate-200 group">
               <Image
                 src="/images/truck.png"
-                alt="Akash Road Carrier specialized industrial chemical tanker truck for bulk transport"
+                alt="Akash Road Carriers specialized industrial chemical tanker truck for bulk transport"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -200,7 +265,7 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
             </div>
 
             {/* ======================================================== */}
-            {/* QUADRANT 4: AKASH ROAD CARRIER DETAILS (Bottom-Right)    */}
+            {/* QUADRANT 4: AKASH ROAD CARRIERS DETAILS (Bottom-Right)   */}
             {/* Mobile: 3rd | Desktop: Row 2 Col 2                       */}
             {/* ======================================================== */}
             <div className="order-3 md:order-4 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white border-b md:border-b-0 border-slate-200">
@@ -208,11 +273,11 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
                 
 
                 {/* Title */}
-                <h3 className="mt-4 text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
+                <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
                   <a
                     href={`tel:${TRANSPORT_CONFIG.phone.replace(/\s+/g, "")}`}
                     className="group/title inline-flex items-center gap-2 hover:text-tint transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
-                    aria-label="Akash Road Carrier - Call transport desk"
+                    aria-label="Akash Road Carriers - Call transport desk"
                   >
                     <span>{TRANSPORT_CONFIG.name}</span>
                     <svg
@@ -231,48 +296,33 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
                   </a>
                 </h3>
                 <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Dedicated chemical transport partner for bulk liquids, specialized tankers, and bagged consignments safely dispatched across India.
+                  Dedicated acid tanker &amp; liquid chemical carrier partner providing safe, hazmat-compliant bulk logistics across India.
                 </p>
 
                 {/* Contact Items */}
-                <div className="mt-6 sm:mt-8 space-y-3.5 text-sm">
-                  {/* Phone */}
+                <div className="mt-6 space-y-3.5 text-sm">
+                  {/* All 5 Mobile Numbers (in card order) */}
+                  <PhoneNumbersCard
+                    title="Mobile Numbers"
+                    mobileNumbers={TRANSPORT_CONFIG.mobileNumbers}
+                  />
+
+                  {/* Address */}
                   <ContactCard
-                    href={`tel:${TRANSPORT_CONFIG.phone.replace(/\s+/g, "")}`}
-                    title="Phone Number"
-                    details={TRANSPORT_CONFIG.phone}
+                    href={SITE_CONFIG.mapsUrl}
+                    title="Transport Office Address"
+                    details={TRANSPORT_CONFIG.address}
                     className="bg-slate-50/80 hover:bg-slate-100/90 border border-slate-100 transition-colors"
-                    icon={
-                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z" />
-                      </svg>
-                    }
+                    icon={<MapPin className="h-5 w-5" />}
                   />
 
                   {/* Email */}
                   <ContactCard
                     href={`mailto:${TRANSPORT_CONFIG.email}`}
-                    title="Email Address"
+                    title="Freight & Inquiry Email"
                     details={TRANSPORT_CONFIG.email}
                     className="bg-slate-50/80 hover:bg-slate-100/90 border border-slate-100 transition-colors"
-                    icon={
-                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                      </svg>
-                    }
-                  />
-
-                  {/* Address */}
-                  <ContactCard
-                    title="Logistics Yard &amp; Office Address"
-                    details={TRANSPORT_CONFIG.address}
-                    className="bg-slate-50/80 hover:bg-slate-100/90 border border-slate-100 transition-colors"
-                    icon={
-                      <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                      </svg>
-                    }
+                    icon={<Mail className="h-5 w-5" />}
                   />
                 </div>
               </div>
@@ -283,10 +333,8 @@ export default function Contact({ onOpenQuoteModal }: ContactProps) {
                   href={`tel:${TRANSPORT_CONFIG.phone.replace(/\s+/g, "")}`}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-bold text-white shadow-md hover:bg-tint hover:shadow-lg transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer text-center"
                 >
-                  <svg className="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z" />
-                  </svg>
-                  <span>Call Akash Road Carrier for Freight Rates</span>
+                  <Phone className="h-5 w-5 text-white" aria-hidden="true" />
+                  <span>Call {TRANSPORT_CONFIG.name} for Freight Rates</span>
                 </a>
               </div>
             </div>

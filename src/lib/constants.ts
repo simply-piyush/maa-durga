@@ -26,20 +26,30 @@ export interface Industry {
 
 export const SITE_CONFIG = {
   name: "Maa Durga Chemicals",
-  legalName: "Maa Durga Chemicals Pvt. Ltd.",
-  tagline: "Premier Wholesaler & Distributor of Industrial Chemicals in Kolkata",
+  legalName: "Maa Durga Chemicals",
+  proprietors: ["Manoj Kumar Mahato", "Ripusudan Mahato"],
+  dealsIn: "Deals in: Acid & Chemical",
+  tagline: "Deals in: Acid & Chemical • Premier Wholesaler & Distributor in Kolkata",
   shortDescription:
-    "Leading wholesale dealer and bulk distributor of pure Organic (Chapter 29) and Inorganic (Chapter 28) industrial chemicals in Kolkata, West Bengal. Supplying retailers, factories, and bulk buyers across India with GST compliance, COA, and MSDS documentation.",
+    "Leading wholesale dealer and bulk distributor of pure Organic (Chapter 29) and Inorganic (Chapter 28) industrial acids and chemicals in Kolkata, West Bengal. Supplying retailers, factories, and bulk buyers across India with GST compliance, COA, and MSDS documentation.",
   url: "https://www.maadurgachemicals.com",
-  phone: "+91 98300 12345",
-  whatsapp: "+91 98300 12345",
-  email: "sales@maadurgachemicals.com",
-  inquiryEmail: "quotes@maadurgachemicals.com",
+  phone: "+91 94330 65262",
+  landline: "033 - 2352 4195",
+  mobileNumbers: [
+    "+91 94330 65262",
+    "+91 94331 81468",
+    "+91 89103 07164",
+    "+91 82408 04041",
+    "+91 99030 80605",
+  ],
+  whatsapp: "+91 94330 65262",
+  email: "maadurgachemicals50@gmail.com",
+  inquiryEmail: "maadurgachemicals50@gmail.com",
   address: {
-    street: "Bagmari Road, Kankurgachi / Maniktala Area",
+    street: "B/226A/H/75, Bagmari Road",
     city: "Kolkata",
     state: "West Bengal",
-    postalCode: "700054",
+    postalCode: "700 054",
     country: "India",
     countryCode: "IN",
   },
@@ -55,14 +65,22 @@ export const SITE_CONFIG = {
 } as const;
 
 export const TRANSPORT_CONFIG = {
-  name: "Akash Road Carrier",
-  role: "Dedicated Chemical Fleet & Transportation Partner",
-  tagline: "Safe, Hazmat-Compliant Chemical Logistics & Pan-India Freight Transport",
-  phone: "+91 98300 54321",
-  whatsapp: "+91 98300 54321",
-  email: "transport@akashroadcarrier.com",
-  office: "Kolkata Chemical Transit Hub & Transport Yard",
-  address: "Bagmari Road, Near Kankurgachi / Maniktala, Kolkata, West Bengal - 700054",
+  name: "Akash Road Carriers",
+  dealsIn: "Transporters of Acid & Liquid Chemical",
+  role: "Transporters of Acid & Liquid Chemical",
+  tagline: "Transporters of Acid & Liquid Chemical — Safe, Hazmat-Compliant Bulk Chemical Freight",
+  phone: "+91 94330 65262",
+  mobileNumbers: [
+    "+91 94330 65262",
+    "+91 94331 81468",
+    "+91 89103 07164",
+    "+91 99030 80605",
+    "+91 89102 75497",
+  ],
+  whatsapp: "+91 94330 65262",
+  email: "maadurgachemicals50@gmail.com",
+  office: "226A, Bagmari Road, Kolkata - 700 054",
+  address: "226A, Bagmari Road, Kolkata - 700 054",
   fleet: [
     "Stainless Steel Acid Tankers (Rubber & PTFE Lined)",
     "Heavy Multi-Axle Covered Trucks (For 25kg/50kg Bags & Drums)",
@@ -996,7 +1014,7 @@ export const FAQ_ITEMS = [
   {
     question: "Where is Maa Durga Chemicals located in Kolkata, and can we visit?",
     answer:
-      "We are based in the prominent commercial chemical hub of Bagmari / Maniktala / Kankurgachi in Kolkata, West Bengal (coordinates: 22.5884619, 88.3883126). You are welcome to visit our sales desk during business hours (Monday to Saturday, 9:30 AM to 7:00 PM) to inspect samples, review documentation, and discuss trade terms.",
+      "We are located at B/226A/H/75, Bagmari Road, Kolkata - 700 054, West Bengal (coordinates: 22.5884619, 88.3883126). You are welcome to visit our office and sales desk during business hours (Monday to Saturday, 9:30 AM to 7:00 PM) to inspect samples, review documentation, and discuss trade terms.",
   },
   {
     question: "What is the Minimum Order Quantity (MOQ)?",
@@ -1006,7 +1024,7 @@ export const FAQ_ITEMS = [
   {
     question: "How do I request an instant wholesale price quotation?",
     answer:
-      "You can submit the quote form on this website with your desired chemical and volume, send an email to sales@maadurgachemicals.com, or directly call/WhatsApp our trade desk at +91 98300 12345. Our sales representatives reply with current spot rates and freight estimates within 30 minutes.",
+      "You can submit the quote form on this website with your desired chemical and volume, send an email to maadurgachemicals50@gmail.com, or call our office landline (033 - 2352 4195) or mobile desk at +91 94330 65262. Our sales team replies with spot rates and freight estimates promptly.",
   },
   {
     question: "What delivery and logistics modes are available?",

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { SITE_CONFIG } from "@/lib/constants";
 import Marquee from "@/components/Marquee";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 interface HeroProps {
@@ -113,16 +113,17 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
           </ScrollReveal>
 
           {/* Direct Contact Option */}
-          <ScrollReveal direction="up" delay={750} distance={30}>
-            <p className="mt-6 text-xs sm:text-sm text-slate-500">
-              Need urgent bulk dispatch or sample specs?{" "}
+          <ScrollReveal direction="up" delay={750} distance={30} className="w-full sm:w-auto">
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-2 text-sm text-slate-500">
+              <span>Need urgent bulk dispatch or sample specs?</span>
               <a
                 href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                className="font-semibold text-tint hover:text-primary underline underline-offset-4 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-4 py-2 sm:px-3 sm:py-1 text-sm font-bold text-primary hover:border-tint hover:text-tint hover:bg-tint/5 active:scale-95 transition-all whitespace-nowrap shadow-2xs"
               >
-                Call {SITE_CONFIG.phone}
+                <Phone className="h-3.5 w-3.5 text-tint shrink-0" aria-hidden="true" />
+                <span className="tabular-nums">Call {SITE_CONFIG.phone}</span>
               </a>
-            </p>
+            </div>
           </ScrollReveal>
 
           {/* ======================================================== */}

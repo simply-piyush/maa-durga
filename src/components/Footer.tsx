@@ -110,8 +110,41 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
             ))}
           </div>
 
+          {/* Business Details Summary */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+            <a
+              href={SITE_CONFIG.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              {SITE_CONFIG.address.street}, {SITE_CONFIG.address.city} - {SITE_CONFIG.address.postalCode}
+            </a>
+            <span className="hidden sm:inline text-slate-500" aria-hidden="true">&bull;</span>
+            <a
+              href={`tel:+91${SITE_CONFIG.landline.replace(/\D/g, "").replace(/^0/, "")}`}
+              className="font-mono hover:text-white transition-colors"
+            >
+              Ph: {SITE_CONFIG.landline}
+            </a>
+            <span className="hidden sm:inline text-slate-500" aria-hidden="true">&bull;</span>
+            <a
+              href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
+              className="font-mono hover:text-white transition-colors"
+            >
+              Mob: {SITE_CONFIG.phone.replace(/^\+91\s*/, "")}
+            </a>
+            <span className="hidden sm:inline text-slate-500" aria-hidden="true">&bull;</span>
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="hover:text-white transition-colors"
+            >
+              {SITE_CONFIG.email}
+            </a>
+          </div>
+
           {/* Action Button: Get in touch */}
-          <div className="mt-8">
+          <div className="mt-6">
             <button
               type="button"
               onClick={onOpenQuoteModal}
