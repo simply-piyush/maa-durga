@@ -1,7 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { CHEMICAL_PRODUCTS } from "@/lib/constants";
+import { useMemo, useRef, useState } from "react";
+import { CHEMICAL_PRODUCTS, SITE_CONFIG } from "@/lib/constants";
+import { Mail, CheckCircle2, ChevronDown } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type BuyerType = "wholesale" | "retail" | "factory";
 
@@ -11,34 +26,66 @@ interface QuoteModalProps {
   onClose: () => void;
 }
 
+const BUYER_TYPE_LABELS: Record<BuyerType, string> = {
+  wholesale: "Wholesaler / Stockist",
+  retail: "Retail Shop / Dealer",
+  factory: "End-User Factory",
+};
+
+const PACKAGING_OPTIONS = [
+  "Standard Factory Pack",
+  "25 kg / 50 kg HDPE Bags",
+  "35 kg / 50 kg Carboys",
+  "200 L / 250 kg Barrels & Drums",
+  "Bulk Road Tanker Load",
+] as const;
+
 export default function QuoteModal({
   isOpen,
   prefilledProduct = "",
   onClose,
 }: QuoteModalProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [selectedChemical, setSelectedChemical] = useState(prefilledProduct);
+  const chemicalTriggerRef = useRef<HTMLButtonElement>(null);
+  const packagingTriggerRef = useRef<HTMLButtonElement>(null);
+
   const [buyerType, setBuyerType] = useState<BuyerType>("wholesale");
+  const [selectedChemical, setSelectedChemical] = useState(prefilledProduct);
+  const [quantity, setQuantity] = useState("");
+  const [packaging, setPackaging] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [destination, setDestination] = useState("");
+  const [validationError, setValidationError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [mailtoUrl, setMailtoUrl] = useState("");
 
-  // Synchronize native HTML5 dialog element with isOpen prop
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (isOpen) {
-      if (!dialog.open) {
-        dialog.showModal();
-      }
-    } else {
-      if (dialog.open) {
-        dialog.close();
-      }
+  const [prevPrefilledProduct, setPrevPrefilledProduct] =
+    useState(prefilledProduct);
+  if (prevPrefilledProduct !== prefilledProduct) {
+    setPrevPrefilledProduct(prefilledProduct);
+    if (prefilledProduct) {
+      setSelectedChemical(prefilledProduct);
+      setValidationError("");
     }
-  }, [isOpen]);
+  }
+
+  const inorganicProducts = useMemo(
+    () => CHEMICAL_PRODUCTS.filter((p) => p.type === "inorganic"),
+    []
+  );
+  const organicProducts = useMemo(
+    () => CHEMICAL_PRODUCTS.filter((p) => p.type === "organic"),
+    []
+  );
+
+  const selectedProductObj = useMemo(
+    () => CHEMICAL_PRODUCTS.find((p) => p.name === selectedChemical),
+    [selectedChemical]
+  );
 
   const handleClose = () => {
     setSubmitted(false);
+    setValidationError("");
     onClose();
   };
 
@@ -48,58 +95,100 @@ export default function QuoteModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!selectedChemical) {
+      setValidationError("Please select a chemical product from the dropdown.");
+      chemicalTriggerRef.current?.focus();
+      return;
+    }
+
+    if (!packaging) {
+      setValidationError("Please select a packaging type from the dropdown.");
+      packagingTriggerRef.current?.focus();
+      return;
+    }
+
+    if (!quantity.trim() || !name.trim() || !phone.trim() || !destination.trim()) {
+      return;
+    }
+
+    setValidationError("");
+
+    const buyerLabel = BUYER_TYPE_LABELS[buyerType] || buyerType;
+    const emailSubject = "Quote request";
+    const emailBody = `Quote Request Details:
+------------------------------------------
+• Chemical: ${selectedChemical}
+• Purchasing As: ${buyerLabel}
+• Quantity Needed: ${quantity.trim()}
+• Packaging Type: ${packaging}
+• Contact Name: ${name.trim()}
+• Phone / WhatsApp: ${phone.trim()}
+• Delivery Destination: ${destination.trim()}
+------------------------------------------
+Sent from Maa Durga Chemicals Website (${SITE_CONFIG.url})`;
+
+    const generatedMailto = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+      emailSubject
+    )}&body=${encodeURIComponent(emailBody)}`;
+
+    setMailtoUrl(generatedMailto);
+
+    // Open user's default email client with prefilled Quote request
+    window.location.href = generatedMailto;
+
     setSubmitted(true);
   };
 
-  const currentChemical = selectedChemical || prefilledProduct;
-
   return (
-    <dialog
-      ref={dialogRef}
-      onClose={handleClose}
-      aria-labelledby="quote-modal-title"
-      className="backdrop:bg-slate-900/60 backdrop:backdrop-blur-sm fixed inset-0 m-auto w-full max-w-lg rounded-3xl bg-white p-0 shadow-2xl border border-slate-200 open:animate-in open:fade-in-0 open:zoom-in-95"
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
     >
-      <div className="relative p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-        {/* Close Button via native dialog close */}
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Close wholesale quotation dialog"
-          className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-colors"
-        >
-          <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-          </svg>
-        </button>
-
+      <DialogContent className="max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-slate-200">
         {submitted ? (
-          <div className="py-8 text-center" role="status" aria-live="polite">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-4">
-              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <h3 className="text-xl font-bold text-slate-900">
-              Quotation Request Dispatched!
-            </h3>
-            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-              Our Kolkata sales director will formulate your wholesale spot price for{" "}
-              <strong className="text-slate-900">{currentChemical || "Chemical"}</strong> and contact you within 30 minutes.
-            </p>
-            <div className="mt-6 flex flex-col gap-2">
+          <div className="py-6 text-center" role="status" aria-live="polite">
+            <DialogHeader className="items-center text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-3">
+                <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+              </div>
+              <DialogTitle className="text-xl font-bold text-primary">
+                Quote Request Email Prepared!
+              </DialogTitle>
+              <DialogDescription className="mt-2 text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
+                Your email client was opened with the subject{" "}
+                <strong className="text-slate-900">&quot;Quote request&quot;</strong>{" "}
+                and your selected fields addressed to{" "}
+                <strong className="text-slate-900">{SITE_CONFIG.email}</strong>.
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="mt-6 flex flex-col gap-2.5">
+              {mailtoUrl && (
+                <a
+                  href={mailtoUrl}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-xs font-bold text-white hover:bg-tint transition-colors"
+                >
+                  <Mail className="h-4 w-4 text-white" aria-hidden="true" />
+                  <span>Click here if email didn&apos;t open automatically</span>
+                </a>
+              )}
               <a
-                href={`https://wa.me/919830012345?text=Hello%20Maa%20Durga%20Chemicals,%20I%20have%20an%20urgent%20inquiry%20for%20${encodeURIComponent(currentChemical)}.`}
+                href={`https://wa.me/${SITE_CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                  `Hello Maa Durga Chemicals, I have submitted a Quote request for ${selectedChemical} (${quantity}, ${packaging}, delivering to ${destination}).`
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
+                className="w-full inline-flex items-center justify-center rounded-xl bg-emerald-600 py-3 text-xs font-bold text-white hover:bg-emerald-700 transition-colors"
               >
-                Fast-Track on WhatsApp &rarr;
+                Also Fast-Track via WhatsApp &rarr;
               </a>
               <button
                 type="button"
                 onClick={handleClose}
-                className="w-full rounded-xl bg-slate-100 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+                className="w-full rounded-xl bg-slate-100 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
               >
                 Close Window
               </button>
@@ -107,22 +196,29 @@ export default function QuoteModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#faf0ca] border border-[#f4d35e]/40 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#07223d] mb-2">
-                Fast Commercial Quotation
-              </div>
-              <h2 id="quote-modal-title" className="text-xl font-bold text-[#07223d]">
+            <DialogHeader className="text-left space-y-1">
+              <DialogTitle className="text-xl font-bold text-primary">
                 Request Spot Chemical Price
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Targeting wholesale distributors, retailers, and factory bulk buyers.
-              </p>
-            </div>
+              </DialogTitle>
+              <DialogDescription className="text-xs text-slate-500">
+                Select all required details to prepare your quotation email.
+              </DialogDescription>
+            </DialogHeader>
 
-            {/* Buyer Type Selection */}
+            {validationError && (
+              <div
+                id="quote-validation-error"
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
+              >
+                {validationError}
+              </div>
+            )}
+
+            {/* Field 1: Buyer Type Selection */}
             <div>
               <span className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                I am purchasing as:
+                I am purchasing as: <span className="text-tint">*</span>
               </span>
               <div className="grid grid-cols-3 gap-2">
                 {(
@@ -136,9 +232,9 @@ export default function QuoteModal({
                     key={type.id}
                     type="button"
                     onClick={() => handleSelectBuyerType(type.id)}
-                    className={`rounded-xl border py-2 px-2 text-center text-xs font-semibold transition-all ${
+                    className={`rounded-xl border py-2 px-2 text-center text-xs font-semibold transition-all cursor-pointer ${
                       buyerType === type.id
-                        ? "border-[#0d3b66] bg-[#0d3b66]/10 text-[#07223d] ring-1 ring-[#0d3b66]"
+                        ? "border-tint bg-tint/10 text-primary ring-1 ring-tint"
                         : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                     }`}
                   >
@@ -148,91 +244,155 @@ export default function QuoteModal({
               </div>
             </div>
 
-            {/* Chemical Selector */}
+            {/* Field 2: Chemical Selector (Shadcn DropdownMenu) */}
             <div>
               <label
-                htmlFor="modal-chemical-select"
+                htmlFor="modal-chemical-trigger"
                 className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1"
               >
-                Select Chemical <span className="text-[#0d3b66]">*</span>
+                Select Chemical <span className="text-tint">*</span>
               </label>
-              <select
-                id="modal-chemical-select"
-                required
-                value={currentChemical}
-                onChange={(e) => setSelectedChemical(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#0d3b66] focus:ring-2 focus:ring-[#f4d35e]/30"
-              >
-                <option value="">Select an Organic or Inorganic Chemical</option>
-                <optgroup label="Chapter 28 - Inorganic Chemicals">
-                  {CHEMICAL_PRODUCTS.filter((p) => p.type === "inorganic").map((p) => (
-                    <option key={p.id} value={p.name}>
-                      {p.name} (HSN {p.hsnCode})
-                    </option>
-                  ))}
-                </optgroup>
-                <optgroup label="Chapter 29 - Organic Chemicals">
-                  {CHEMICAL_PRODUCTS.filter((p) => p.type === "organic").map((p) => (
-                    <option key={p.id} value={p.name}>
-                      {p.name} (HSN {p.hsnCode})
-                    </option>
-                  ))}
-                </optgroup>
-              </select>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    ref={chemicalTriggerRef}
+                    id="modal-chemical-trigger"
+                    type="button"
+                    aria-describedby={
+                      !selectedChemical && validationError
+                        ? "quote-validation-error"
+                        : undefined
+                    }
+                    className={`w-full rounded-xl border bg-white px-3 py-2 text-xs text-left flex items-center justify-between gap-2 transition-colors focus:border-tint focus:outline-none focus:ring-2 focus:ring-tint/20 cursor-pointer ${
+                      !selectedChemical && validationError
+                        ? "border-red-400"
+                        : "border-slate-300"
+                    } ${selectedChemical ? "text-slate-900 font-medium" : "text-slate-500"}`}
+                  >
+                    <span className="truncate">
+                      {selectedProductObj
+                        ? `${selectedProductObj.name} (HSN ${selectedProductObj.hsnCode})`
+                        : selectedChemical || "Select an Organic or Inorganic Chemical *"}
+                    </span>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="start"
+                  className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-64"
+                >
+                  <DropdownMenuRadioGroup
+                    value={selectedChemical}
+                    onValueChange={(value) => {
+                      setSelectedChemical(value);
+                      setValidationError("");
+                    }}
+                  >
+                    {inorganicProducts.map((p) => (
+                      <DropdownMenuRadioItem key={p.id} value={p.name}>
+                        {p.name} (HSN {p.hsnCode})
+                      </DropdownMenuRadioItem>
+                    ))}
+                    {organicProducts.map((p) => (
+                      <DropdownMenuRadioItem key={p.id} value={p.name}>
+                        {p.name} (HSN {p.hsnCode})
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
 
+            {/* Field 3 & 4: Quantity & Packaging Type (Shadcn DropdownMenu) */}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label
                   htmlFor="modal-qty"
                   className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1"
                 >
-                  Quantity Needed <span className="text-[#0d3b66]">*</span>
+                  Quantity Needed <span className="text-tint">*</span>
                 </label>
                 <input
                   id="modal-qty"
                   type="text"
                   required
+                  value={quantity}
+                  onChange={(e) => setQuantity(e.target.value)}
                   placeholder="e.g. 500 KG / 2 MT"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0d3b66] focus:ring-2 focus:ring-[#f4d35e]/30"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-tint focus:ring-2 focus:ring-tint/20"
                 />
               </div>
 
               <div>
                 <label
-                  htmlFor="modal-packaging"
+                  htmlFor="modal-packaging-trigger"
                   className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1"
                 >
-                  Packaging Type
+                  Packaging Type <span className="text-tint">*</span>
                 </label>
-                <select
-                  id="modal-packaging"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#0d3b66] focus:ring-2 focus:ring-[#f4d35e]/30"
-                >
-                  <option value="standard">Standard Factory Pack</option>
-                  <option value="bags">25 kg / 50 kg HDPE Bags</option>
-                  <option value="carboys">35 kg / 50 kg Carboys</option>
-                  <option value="drums">200 L / 250 kg Barrels</option>
-                  <option value="tanker">Road Tanker Load</option>
-                </select>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      ref={packagingTriggerRef}
+                      id="modal-packaging-trigger"
+                      type="button"
+                      aria-describedby={
+                        !packaging && validationError
+                          ? "quote-validation-error"
+                          : undefined
+                      }
+                      className={`w-full rounded-xl border bg-white px-3 py-2 text-xs text-left flex items-center justify-between gap-2 transition-colors focus:border-tint focus:outline-none focus:ring-2 focus:ring-tint/20 cursor-pointer ${
+                        !packaging && validationError
+                          ? "border-red-400"
+                          : "border-slate-300"
+                      } ${packaging ? "text-slate-900 font-medium" : "text-slate-500"}`}
+                    >
+                      <span className="truncate">
+                        {packaging || "Select Packaging *"}
+                      </span>
+                      <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    align="end"
+                    className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-60"
+                  >
+                    <DropdownMenuRadioGroup
+                      value={packaging}
+                      onValueChange={(value) => {
+                        setPackaging(value);
+                        setValidationError("");
+                      }}
+                    >
+                      {PACKAGING_OPTIONS.map((option) => (
+                        <DropdownMenuRadioItem key={option} value={option}>
+                          {option}
+                        </DropdownMenuRadioItem>
+                      ))}
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
 
+            {/* Field 5 & 6: Contact Name & Phone / WhatsApp */}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label
                   htmlFor="modal-name"
                   className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1"
                 >
-                  Contact Name <span className="text-[#0d3b66]">*</span>
+                  Contact Name <span className="text-tint">*</span>
                 </label>
                 <input
                   id="modal-name"
                   type="text"
                   required
                   autoComplete="name"
-                  placeholder="Your Name"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0d3b66] focus:ring-2 focus:ring-[#f4d35e]/30"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your Full Name"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-tint focus:ring-2 focus:ring-tint/20"
                 />
               </div>
 
@@ -241,7 +401,7 @@ export default function QuoteModal({
                   htmlFor="modal-phone"
                   className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1"
                 >
-                  Phone / WhatsApp <span className="text-[#0d3b66]">*</span>
+                  Phone / WhatsApp <span className="text-tint">*</span>
                 </label>
                 <input
                   id="modal-phone"
@@ -249,38 +409,49 @@ export default function QuoteModal({
                   inputMode="tel"
                   required
                   autoComplete="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98300 XXXXX"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0d3b66] focus:ring-2 focus:ring-[#f4d35e]/30"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-tint focus:ring-2 focus:ring-tint/20"
                 />
               </div>
             </div>
 
+            {/* Field 7: Delivery Destination */}
             <div>
               <label
                 htmlFor="modal-destination"
                 className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1"
               >
-                Delivery City / Pin Code
+                Delivery City / Pin Code <span className="text-tint">*</span>
               </label>
               <input
                 id="modal-destination"
                 type="text"
+                required
+                value={destination}
+                onChange={(e) => setDestination(e.target.value)}
                 placeholder="e.g. Kolkata / Howrah / Patna / Asansol"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0d3b66] focus:ring-2 focus:ring-[#f4d35e]/30"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-tint focus:ring-2 focus:ring-tint/20"
               />
             </div>
 
+            {/* Submit Action: "Get Quote" */}
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#f4d35e] py-3 text-xs font-bold text-[#07223d] shadow-md hover:bg-[#e5c345] transition-all hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4d35e] cursor-pointer"
+                className="w-full rounded-xl bg-primary py-3.5 text-sm font-bold text-white shadow-md hover:bg-tint transition-all hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer flex items-center justify-center gap-2"
               >
-                Get Instant Wholesale Rate
+                <Mail className="h-4 w-4 text-white" aria-hidden="true" />
+                <span>Get Quote</span>
               </button>
+              <p className="mt-2 text-center text-[11px] text-slate-500">
+                Clicking &quot;Get Quote&quot; opens your email client with your quote request prefilled for our sales desk.
+              </p>
             </div>
           </form>
         )}
-      </div>
-    </dialog>
+      </DialogContent>
+    </Dialog>
   );
 }

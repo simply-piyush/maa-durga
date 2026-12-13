@@ -95,7 +95,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
         <div className="relative">
           {/* Hover Highlight */}
           <div
-            className="absolute h-[30px] transition-all duration-300 ease-out bg-[#07223d]/10 rounded-[6px] flex items-center pointer-events-none"
+            className="absolute h-[30px] transition-all duration-300 ease-out bg-primary/10 rounded-[6px] flex items-center pointer-events-none"
             style={{
               ...hoverStyle,
               opacity: hoveredIndex !== null ? 1 : 0,
@@ -104,7 +104,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
 
           {/* Active Indicator */}
           <div
-            className="absolute bottom-[-6px] h-[2.5px] bg-[#07223d] transition-all duration-300 ease-out pointer-events-none rounded-full"
+            className="absolute bottom-[-6px] h-[2.5px] bg-primary transition-all duration-300 ease-out pointer-events-none rounded-full"
             style={activeStyle}
           />
 
@@ -119,8 +119,8 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
                 className={cn(
                   "px-3 py-2 cursor-pointer transition-colors duration-300 h-[30px] select-none flex-shrink-0 flex items-center justify-center",
                   index === activeIndex 
-                    ? "text-[#07223d]" 
-                    : "text-slate-900 hover:text-[#07223d]"
+                    ? "text-primary" 
+                    : "text-slate-900 hover:text-primary"
                 )}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
@@ -143,21 +143,3 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
 Tabs.displayName = "Tabs"
 
 export { Tabs }
-
-const demoTabs: Tab[] = [
-  { id: "overview", label: "Overview" },
-  { id: "integrations", label: "Integrations" },
-  { id: "activity", label: "Activity" },
-  { id: "settings", label: "Settings" },
-];
-
-export function VercelTabsDemo() {
-  return (
-    <div className="flex justify-center items-center w-full min-h-screen">
-      <Tabs
-        tabs={demoTabs}
-        onTabChange={(tabId) => console.log(`Tab changed to: ${tabId}`)}
-      />
-    </div>
-  )
-}

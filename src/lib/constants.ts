@@ -80,6 +80,7 @@ export const TRANSPORT_CONFIG = {
 
 export const NAV_LINKS = [
   { label: "Home", href: "#hero" },
+  { label: "About Us", href: "#about" },
   { label: "Chemicals Catalog", href: "#products" },
   { label: "Why Us", href: "#why-choose-us" },
   { label: "Contact", href: "#contact" },

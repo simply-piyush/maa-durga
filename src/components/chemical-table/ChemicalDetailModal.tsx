@@ -52,7 +52,7 @@ export function ChemicalDetailModal({
             <Badge variant={isInorganic ? "inorganic" : "organic"}>
               {chemical.chapter}
             </Badge>
-            <Badge variant="gold">
+            <Badge variant="secondary" className="bg-slate-100 text-primary border-slate-200 font-bold">
               HSN {chemical.hsnCode} • GST {chemical.gstRate}
             </Badge>
             <Badge variant="secondary" className="font-mono text-slate-700">
@@ -61,8 +61,8 @@ export function ChemicalDetailModal({
           </div>
 
           <div>
-            <DialogTitle className="text-xl sm:text-2xl font-extrabold text-[#07223d] flex items-center gap-2">
-              <FlaskConical className="h-6 w-6 text-[#0d3b66] shrink-0" />
+            <DialogTitle className="text-xl sm:text-2xl font-extrabold text-primary flex items-center gap-2">
+              <FlaskConical className="h-6 w-6 text-tint shrink-0" />
               <span>{chemical.name}</span>
             </DialogTitle>
             {chemical.chemicalFormula && (
@@ -104,7 +104,7 @@ export function ChemicalDetailModal({
             </div>
             <div>
               <span className="block text-xs font-medium text-slate-500">Assay / Purity</span>
-              <span className="text-sm font-bold text-[#0d3b66]">{chemical.purity}</span>
+              <span className="text-sm font-bold text-tint">{chemical.purity}</span>
             </div>
             <div>
               <span className="block text-xs font-medium text-slate-500">Physical Form</span>
@@ -189,7 +189,7 @@ export function ChemicalDetailModal({
 
             <Button
               type="button"
-              variant="gold"
+              variant="default"
               onClick={() => {
                 onOpenChange(false);
                 onOpenQuoteModal(chemical.name);

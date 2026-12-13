@@ -1,6 +1,7 @@
 interface MarqueeProps {
   items?: string[];
   className?: string;
+  variant?: "white" | "dark";
 }
 
 const DEFAULT_ITEMS: string[] = [
@@ -18,21 +19,36 @@ const DEFAULT_ITEMS: string[] = [
 export default function Marquee({
   items = DEFAULT_ITEMS,
   className = "",
+  variant = "white",
 }: MarqueeProps) {
+  const isWhite = variant === "white";
+
   return (
     <div
       aria-label="Highlights and Key Capabilities"
-      className={`relative w-full overflow-hidden select-none py-3 sm:py-3.5 ${className}`}
+      className={`relative w-full overflow-hidden select-none py-3 sm:py-3.5 ${
+        isWhite
+          ? "bg-white/95 backdrop-blur-xs border-t border-b border-slate-200/70 text-slate-800"
+          : "bg-primary/90 backdrop-blur-xs border-t border-b border-tint text-white"
+      } ${className}`}
     >
       {/* Left gradient fade mask */}
       <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#07223d] to-transparent z-10"
+        className={`pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 z-10 ${
+          isWhite
+            ? "bg-gradient-to-r from-white to-transparent"
+            : "bg-gradient-to-r from-primary to-transparent"
+        }`}
         aria-hidden="true"
       />
 
       {/* Right gradient fade mask */}
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[#07223d] to-transparent z-10"
+        className={`pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 z-10 ${
+          isWhite
+            ? "bg-gradient-to-l from-white to-transparent"
+            : "bg-gradient-to-l from-primary to-transparent"
+        }`}
         aria-hidden="true"
       />
 
@@ -43,9 +59,14 @@ export default function Marquee({
           {items.map((item, idx) => (
             <div
               key={`item-1-${idx}`}
-              className="flex items-center gap-2.5 text-xs sm:text-sm md:text-base font-semibold text-slate-200 tracking-wide whitespace-nowrap"
+              className={`flex items-center gap-2.5 text-xs sm:text-sm md:text-base font-semibold tracking-wide whitespace-nowrap ${
+                isWhite ? "text-slate-700" : "text-slate-200"
+              }`}
             >
-              <span className="text-[#f4d35e] font-bold" aria-hidden="true">
+              <span
+                className={`${isWhite ? "text-tint" : "text-white"} font-bold`}
+                aria-hidden="true"
+              >
                 ✦
               </span>
               <span>{item}</span>
@@ -61,9 +82,14 @@ export default function Marquee({
           {items.map((item, idx) => (
             <div
               key={`item-2-${idx}`}
-              className="flex items-center gap-2.5 text-xs sm:text-sm md:text-base font-semibold text-slate-200 tracking-wide whitespace-nowrap"
+              className={`flex items-center gap-2.5 text-xs sm:text-sm md:text-base font-semibold tracking-wide whitespace-nowrap ${
+                isWhite ? "text-slate-700" : "text-slate-200"
+              }`}
             >
-              <span className="text-[#f4d35e] font-bold" aria-hidden="true">
+              <span
+                className={`${isWhite ? "text-tint" : "text-white"} font-bold`}
+                aria-hidden="true"
+              >
                 ✦
               </span>
               <span>{item}</span>

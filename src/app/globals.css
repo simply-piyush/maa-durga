@@ -1,45 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand Palette from Design Spec: Lemon Chiffon, Royal Gold, Regal Navy */
-  --color-lemon-chiffon: #faf0ca;
-  --color-lemon-chiffon-light: #fefdf8;
-  --color-lemon-chiffon-dark: #ebdcb2;
+  /* Brand Palette: Primary (#050C57), Tint (#363F9D) & Clean White / Slate Grey */
+  --color-primary: #050C57;
+  --color-primary-deep: #030738;
+  --color-tint: #363F9D;
+  --color-tint-light: #4f58b8;
 
-  --color-royal-gold: #f4d35e;
-  --color-royal-gold-hover: #e5c345;
-  --color-royal-gold-light: #fae48e;
-  --color-royal-gold-dark: #cfae2e;
-
-  --color-regal-navy: #0d3b66;
-  --color-regal-navy-dark: #07223d;
-  --color-regal-navy-deep: #041424;
-  --color-regal-navy-light: #16538c;
-  --color-regal-navy-muted: #2d689e;
+  --color-slate-grey-light: #f8fafc;
+  --color-slate-grey: #e2e8f0;
+  --color-slate-grey-dark: #64748b;
 }
 
 :root {
-  /* Exact Design Swatches */
-  --lemon-chiffon: #faf0ca;
-  --lemon-chiffon-light: #fefdf8;
-  --royal-gold: #f4d35e;
-  --royal-gold-hover: #e5c345;
-  --regal-navy: #0d3b66;
-  --regal-navy-dark: #07223d;
-  --regal-navy-deep: #041424;
-  --regal-navy-light: #16538c;
+  /* Exact Brand Design Swatches */
+  --brand-primary: #050C57;
+  --brand-primary-deep: #030738;
+  --brand-tint: #333C95;
+  --brand-tint-light: #333C95;
+
+  --slate-grey-light: #f8fafc;
+  --slate-grey: #e2e8f0;
+  --slate-grey-dark: #64748b;
 
   /* Semantic UI Tokens */
-  --background: #fefdf8;
-  --foreground: #07223d;
-  --brand-primary: #f4d35e;
-  --brand-primary-hover: #e5c345;
-  --brand-secondary: #0d3b66;
-  --brand-secondary-dark: #07223d;
-  --brand-accent: #f4d35e;
-  --brand-surface: #faf0ca;
+  --background: #ffffff;
+  --foreground: var(--brand-primary);
+  --brand-primary-hover: var(--brand-tint);
+  --brand-secondary: var(--slate-grey-light);
+  --brand-secondary-dark: var(--brand-primary);
+  --brand-accent: var(--brand-tint);
+  --brand-surface: var(--slate-grey-light);
   --card-bg: #ffffff;
-  --border-subtle: #ebdcb2;
+  --border-subtle: var(--slate-grey);
 }
 
 html {
@@ -58,9 +51,9 @@ body {
   overflow-x: clip;
 }
 
-/* Accessibility Focus Ring using Royal Gold */
+/* Accessibility Focus Ring using Brand Tint */
 :where(a:any-link, button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid var(--royal-gold);
+  outline: 3px solid var(--brand-tint);
   outline-offset: 3px;
 }
 
@@ -83,33 +76,56 @@ body {
   top: 1rem;
   left: 1rem;
   z-index: 100;
-  background-color: #07223d;
-  color: #faf0ca;
-  border: 2px solid #f4d35e;
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: 2px solid #ffffff;
   padding: 0.75rem 1.5rem;
   font-weight: 700;
   border-radius: 0.5rem;
-  box-shadow: 0 10px 25px -5px rgba(7, 34, 61, 0.4);
+  box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--brand-primary) 40%, transparent);
   text-decoration: none;
 }
 
-/* Custom Scrollbar styled with Regal Navy and Lemon Chiffon */
+/* Custom Scrollbar styled with Brand Tint / Primary and Slate Grey */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #fbf5dc;
+  background: var(--slate-grey-light);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0d3b66;
+  background: var(--brand-tint);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #07223d;
+  background: var(--brand-primary);
+}
+
+/* Inset thin scrollbar inside dropdown menu borders */
+.dropdown-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dropdown-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dropdown-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dropdown-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-tint);
 }
 
 /* Exclusive Accordion details animation */
@@ -142,5 +158,17 @@ details summary::-webkit-details-marker {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation-play-state: paused;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .bg-svg-swoop {
+    opacity: 0.3 !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: none !important;
   }
 }

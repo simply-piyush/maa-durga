@@ -24,8 +24,16 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ChemicalProduct } from "@/lib/constants";
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -126,7 +134,7 @@ export function DataTable<TData extends ChemicalProduct, TValue>({
   return (
     <div className="space-y-4">
       {/* Search & Filter Toolbar */}
-      <div className="rounded-2xl bg-white p-4 sm:p-5 shadow-xs border border-[#ebdcb2] space-y-4">
+      <div className="rounded-2xl bg-white p-4 sm:p-5 shadow-xs border border-slate-200 space-y-4">
         {/* Top Filter Row: Category Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div
@@ -141,8 +149,8 @@ export function DataTable<TData extends ChemicalProduct, TValue>({
               onClick={() => setChapterFilter("all")}
               className={`rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 chapterFilter === "all"
-                  ? "bg-[#0d3b66] text-white shadow-xs"
-                  : "text-slate-600 hover:text-[#0d3b66]"
+                  ? "bg-tint text-white shadow-xs"
+                  : "text-slate-600 hover:text-tint"
               }`}
             >
               All Chemicals ({data.length})
@@ -155,8 +163,8 @@ export function DataTable<TData extends ChemicalProduct, TValue>({
               onClick={() => setChapterFilter("inorganic")}
               className={`rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 chapterFilter === "inorganic"
-                  ? "bg-[#0d3b66] text-white shadow-xs"
-                  : "text-slate-600 hover:text-[#0d3b66]"
+                  ? "bg-tint text-white shadow-xs"
+                  : "text-slate-600 hover:text-tint"
               }`}
             >
               Inorganic (Ch 28)
@@ -169,8 +177,8 @@ export function DataTable<TData extends ChemicalProduct, TValue>({
               onClick={() => setChapterFilter("organic")}
               className={`rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 chapterFilter === "organic"
-                  ? "bg-[#f4d35e] text-[#07223d] font-bold shadow-xs"
-                  : "text-slate-600 hover:text-[#07223d]"
+                  ? "bg-tint text-white shadow-xs"
+                  : "text-slate-600 hover:text-primary"
               }`}
             >
               Organic (Ch 29)
@@ -209,18 +217,40 @@ export function DataTable<TData extends ChemicalProduct, TValue>({
           </div>
 
           <div>
-            <select
-              value={selectedIndustry}
-              onChange={(e) => setSelectedIndustry(e.target.value)}
-              className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-xs sm:text-sm text-slate-900 focus:border-[#0d3b66] focus:outline-none focus:ring-2 focus:ring-[#0d3b66]/20 cursor-pointer"
-            >
-              <option value="all">All Industries & Applications</option>
-              {industriesList.map((ind) => (
-                <option key={ind} value={ind}>
-                  {ind}
-                </option>
-              ))}
-            </select>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Filter by industry or application"
+                  className="w-full h-10 rounded-xl border border-slate-300 bg-white px-3 text-xs sm:text-sm text-slate-900 hover:bg-slate-50 focus:border-tint focus:outline-none focus:ring-2 focus:ring-tint/20 cursor-pointer flex items-center justify-between gap-2 transition-colors"
+                >
+                  <span className="truncate">
+                    {selectedIndustry === "all"
+                      ? "All Industries & Applications"
+                      : selectedIndustry}
+                  </span>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                className="w-[var(--radix-dropdown-menu-trigger-width)] max-h-72"
+              >
+                <DropdownMenuRadioGroup
+                  value={selectedIndustry}
+                  onValueChange={setSelectedIndustry}
+                >
+                  <DropdownMenuRadioItem value="all">
+                    All Industries &amp; Applications
+                  </DropdownMenuRadioItem>
+                  {industriesList.map((ind) => (
+                    <DropdownMenuRadioItem key={ind} value={ind}>
+                      {ind}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </div>
@@ -253,7 +283,7 @@ export function DataTable<TData extends ChemicalProduct, TValue>({
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
-                    className="hover:bg-amber-50/40 transition-colors"
+                    className="hover:bg-slate-50 transition-colors"
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
@@ -348,19 +378,30 @@ export function DataTable<TData extends ChemicalProduct, TValue>({
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 mr-2">
               <span className="text-slate-500 hidden sm:inline">Rows per page:</span>
-              <select
-                value={table.getState().pagination.pageSize}
-                onChange={(e) => {
-                  table.setPageSize(Number(e.target.value));
-                }}
-                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800"
-              >
-                {[10, 20, 30].map((pageSize) => (
-                  <option key={pageSize} value={pageSize}>
-                    {pageSize}
-                  </option>
-                ))}
-              </select>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Rows per page"
+                    className="inline-flex h-8 items-center justify-between gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50 focus:border-tint focus:outline-none focus:ring-2 focus:ring-tint/20 cursor-pointer"
+                  >
+                    <span>{table.getState().pagination.pageSize}</span>
+                    <ChevronDown className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-[5.5rem]">
+                  <DropdownMenuRadioGroup
+                    value={String(table.getState().pagination.pageSize)}
+                    onValueChange={(value) => table.setPageSize(Number(value))}
+                  >
+                    {[10, 20, 30].map((pageSize) => (
+                      <DropdownMenuRadioItem key={pageSize} value={String(pageSize)}>
+                        {pageSize}
+                      </DropdownMenuRadioItem>
+                    ))}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
 
             <Button

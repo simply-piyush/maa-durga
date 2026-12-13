@@ -38,7 +38,7 @@ export function getChemicalColumns({
             title="Click to view chemical details"
           >
             <div className="flex items-center gap-2">
-              <span className="font-bold text-[#07223d] group-hover:text-[#0d3b66] transition-colors text-sm sm:text-base">
+              <span className="font-bold text-primary group-hover:text-tint transition-colors text-sm sm:text-base">
                 {chemical.name}
               </span>
               {chemical.chemicalFormula && (

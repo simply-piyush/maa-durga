@@ -3,7 +3,7 @@ import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const viewport: Viewport = {
-  themeColor: "#0f2847",
+  themeColor: "#050C57",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,6 +79,13 @@ export const metadata: Metadata = {
     "geo.position": `${SITE_CONFIG.coordinates.latitude};${SITE_CONFIG.coordinates.longitude}`,
     ICBM: `${SITE_CONFIG.coordinates.latitude}, ${SITE_CONFIG.coordinates.longitude}`,
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -142,7 +149,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased selection:bg-amber-500 selection:text-white">
+      <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased selection:bg-primary selection:text-white">
         <a href="#main-content" className="skip-link visually-hidden">
           Skip to main content
         </a>

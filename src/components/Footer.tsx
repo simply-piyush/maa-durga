@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 interface FooterProps {
   onOpenQuoteModal?: () => void;
@@ -6,11 +8,11 @@ interface FooterProps {
 
 export default function Footer({ onOpenQuoteModal }: FooterProps) {
   const navLinks = [
-    { label: "Home", href: "#hero" },
-    { label: "About", href: "#why-choose-us" },
-    { label: "Products", href: "#products" },
-    { label: "Why Us", href: "#why-choose-us" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/#hero" },
+    { label: "About Us", href: "/#about" },
+    { label: "Products", href: "/#products" },
+    { label: "Why Us", href: "/#why-choose-us" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   const socialLinks = [
@@ -71,22 +73,22 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
   return (
     <footer
       aria-label="Site Footer"
-      className="bg-[#07223d] py-4 sm:py-12 border-t border-[#cfae2e]"
+      className="bg-primary py-4 sm:py-12 border-t border-tint/30"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center text-center">
+        <ScrollReveal direction="up" delay={200} distance={40} className="flex flex-col items-center justify-center text-center">
           
           {/* Centered Navigation Links */}
           <nav aria-label="Footer Navigation" className="mt-8 sm:mt-10">
-            <ul className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-sm font-bold text-[#f4d35e]">
+            <ul className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-sm font-semibold text-slate-300">
               {navLinks.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
-                    className="hover:text-black hover:underline underline-offset-4 transition-colors duration-150 py-1 px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07223d] rounded"
+                    className="hover:text-white hover:underline underline-offset-4 transition-colors duration-150 py-1 px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -101,7 +103,7 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Follow Maa Durga Chemicals on ${social.name}`}
-                className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-[#07223d] text-white shadow-sm transition-all duration-200 hover:bg-white hover:text-[#07223d] hover:border-[#07223d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07223d]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-primary text-white shadow-sm transition-all duration-200 hover:bg-white hover:text-primary hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {social.icon}
               </a>
@@ -113,17 +115,17 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
             <button
               type="button"
               onClick={onOpenQuoteModal}
-              className="inline-flex items-center justify-center rounded-full bg-[#07223d] px-8 py-3 text-sm sm:text-base font-bold text-[#f4d35e] shadow-md border-2 border-white/20 transition-all duration-200 hover:bg-[#041424] hover:border-white hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07223d] cursor-pointer"
+              className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3 text-sm sm:text-base font-bold text-primary shadow-md border-2 border-transparent transition-all duration-200 hover:bg-slate-100 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
             >
               Get in touch
             </button>
           </div>
 
           {/* Copyright Line */}
-          <p className="mt-10 text-xs sm:text-sm font-semibold text-[#07223d]/85">
+          <p className="mt-10 text-xs sm:text-sm font-semibold text-slate-400">
             &copy; 2026 {SITE_CONFIG.name}. All rights reserved.
           </p>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

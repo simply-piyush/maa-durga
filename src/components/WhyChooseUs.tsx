@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ShaderBackground } from "@/components/ui/ShaderBackground";
+import Image from "next/image";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 interface ReasonItem {
   number: string;
@@ -50,27 +51,29 @@ export default function WhyChooseUs() {
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-us-heading"
-      className="rounded-3xl relative w-screen max-w-full overflow-hidden bg-[#07223d] text-white py-20 sm:py-28 lg:py-32 border-t border-[#0d3b66]"
+      className="rounded-3xl relative w-screen max-w-full overflow-hidden bg-primary text-white py-20 sm:py-28 lg:py-32 border-t border-tint"
     >
-      {/* Interactive WebGL Shader Background matching Hero Section */}
+      {/* Background SVG: Chemistry Pattern (dimmed allover for clean readability) */}
       <div
-        className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-auto"
+        className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
       >
-        <ShaderBackground className="h-full w-full" />
-        {/* Harmonized Regal Navy & Gold Vignette Scrims to ensure pristine typography contrast */}
-        <div className="absolute inset-0 bg-[#07223d]/55 backdrop-blur-[0.5px]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07223d] via-transparent to-[#07223d]/80 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#041424]/85 via-transparent to-[#07223d]/90 pointer-events-none" />
+        <Image
+          src="/bg-svg/why-choose-us.svg"
+          alt=""
+          fill
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-center select-none brightness-0 invert opacity-[0.09]"
+        />
+        {/* Subtle Brand Tint Atmosphere & Edge-Feathering Scrims */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--brand-tint),transparent_65%)] opacity-40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary-deep/65 via-transparent to-primary/75" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Header: Minimal Kicker, Divider, and Bold Stacked Heading */}
-        <div className="max-w-xl">
-          
-
-          
-
+        <ScrollReveal direction="left" delay={200} distance={50} className="max-w-xl">
           <h2
             id="why-choose-us-heading"
             className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.05]"
@@ -79,7 +82,7 @@ export default function WhyChooseUs() {
             <br />
             choose us
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* 5-Column Numbered Horizontal Grid */}
         <div
@@ -91,38 +94,45 @@ export default function WhyChooseUs() {
             const isActive = activeItem === index;
 
             return (
-              <div
+              <ScrollReveal
                 key={item.number}
-                role="listitem"
-                onMouseEnter={() => setActiveItem(index)}
-                className="group flex flex-col justify-start cursor-pointer transition-all duration-200"
+                direction="up"
+                delay={200 + index * 120}
+                distance={45}
+                className="h-full"
               >
-                {/* Big Stylized Number */}
                 <div
-                  className={`text-6xl sm:text-7xl xl:text-8xl font-black tracking-tight leading-none mb-4 sm:mb-6 select-none transition-all duration-300 ${
-                    isActive
-                      ? "text-[#f4d35e] drop-shadow-[0_0_20px_rgba(244,211,94,0.35)]"
-                      : "text-white/20 group-hover:text-white/40"
-                  }`}
-                  aria-hidden="true"
+                  role="listitem"
+                  onMouseEnter={() => setActiveItem(index)}
+                  className="group flex flex-col justify-start cursor-pointer transition-all duration-200"
                 >
-                  {item.number}
+                  {/* Big Stylized Number */}
+                  <div
+                    className={`text-6xl sm:text-7xl xl:text-8xl font-black tracking-tight leading-none mb-4 sm:mb-6 select-none transition-all duration-300 ${
+                      isActive
+                        ? "text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.35)]"
+                        : "text-white/20 group-hover:text-white/40"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {item.number}
+                  </div>
+
+                  {/* Title */}
+                  <h3
+                    className={`text-base sm:text-lg font-bold mb-2 transition-colors duration-200 ${
+                      isActive ? "text-white" : "text-slate-200 group-hover:text-white"
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed font-normal">
+                    {item.description}
+                  </p>
                 </div>
-
-                {/* Title */}
-                <h3
-                  className={`text-base sm:text-lg font-bold mb-2 transition-colors duration-200 ${
-                    isActive ? "text-white" : "text-slate-200 group-hover:text-white"
-                  }`}
-                >
-                  {item.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed font-normal">
-                  {item.description}
-                </p>
-              </div>
+              </ScrollReveal>
             );
           })}
         </div>

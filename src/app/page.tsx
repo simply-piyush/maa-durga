@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-
-import Products from "@/components/Products";
+import About from "@/components/About";
+import CatalogueGrid from "@/components/CatalogueGrid";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -30,8 +30,8 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <Hero onOpenQuoteModal={handleOpenQuoteModal} />
-        
-        <Products onOpenQuoteModal={handleOpenQuoteModal} />
+        <About onOpenQuoteModal={handleOpenQuoteModal} />
+        <CatalogueGrid />
         <WhyChooseUs />
         <Contact onOpenQuoteModal={handleOpenQuoteModal} />
       </main>
