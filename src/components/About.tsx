@@ -86,7 +86,7 @@ export default function About({ onOpenQuoteModal }: AboutProps) {
           <ScrollReveal direction="right" delay={380} distance={50} className="w-full lg:w-1/2 flex items-center justify-center">
             <div className="relative w-full max-w-xl lg:max-w-none h-[340px] sm:h-[420px] lg:h-[480px] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-xl flex items-center justify-center">
               <Image
-                src="/tanker-truck.jpg"
+                src="/images/tanker-truck.jpg"
                 alt="Akash Road Carrier specialized industrial chemical tanker truck for liquid and bulk road transport"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
